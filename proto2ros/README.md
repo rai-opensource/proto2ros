@@ -676,7 +676,8 @@ target_include_directories(${PROJECT_NAME}_conversions PUBLIC
 rosidl_get_typesupport_target(${PROJECT_NAME}_cpp_msgs ${PROJECT_NAME} "rosidl_typesupport_cpp")
 target_link_libraries(${PROJECT_NAME}_conversions
   ${${PROJECT_NAME}_cpp_msgs} ${PROJECT_NAME}_proto protobuf::libprotobuf)
-ament_target_dependencies(${PROJECT_NAME}_conversions builtin_interfaces proto2ros rclcpp)
+target_link_libraries(${PROJECT_NAME}_conversions
+  ${builtin_interfaces_TARGETS} ${proto2ros_TARGETS} rclcpp::rclcpp)
 
 # Install generated Python _pb2 and conversion code to the
 # Python package that is implicitly defined and installed by the
